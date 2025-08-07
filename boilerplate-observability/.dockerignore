@@ -1,0 +1,9 @@
+target/
+Cargo.lock
+.git/
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+Makefile 
