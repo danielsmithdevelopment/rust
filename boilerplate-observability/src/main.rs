@@ -20,9 +20,23 @@ async fn main() {
             "Hello Rust!"
         });
 
+    // Define the health check route
+    let health = warp::path("health")
+        .and(warp::get())
+        .map(|| {
+            log::info!("Health check requested");
+            warp::reply::json(&serde_json::json!({
+                "status": "healthy",
+                "service": "hello-rust"
+            }))
+        });
+
+    // Combine routes
+    let routes = hello.or(health);
+
     // Start the server
     log::info!("Server is running on http://0.0.0.0:{}", port);
-    warp::serve(hello)
+    warp::serve(routes)
         .run(([0, 0, 0, 0], port))
         .await;
 }

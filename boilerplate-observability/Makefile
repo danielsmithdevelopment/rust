@@ -36,3 +36,13 @@ compose-up: compose-build up
 
 clean:
 	docker-compose down --rmi all --volumes --remove-orphans
+
+# Test endpoints
+test-hello:
+	curl http://localhost:8080/hello
+
+test-health:
+	curl http://localhost:8080/health
+
+# Test both endpoints
+test-all: test-hello test-health
